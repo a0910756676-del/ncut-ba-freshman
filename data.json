@@ -415,4 +415,158 @@
     "status": "已確認",
     "hash": "a2d45ac5261c660d"
   }
+  {
+    "category": "選課學分",
+    "question": "怎麼選課？加退選時間與操作",
+    "office": "教務處",
+    "dept": "課務組",
+    "name": "選課系統與加退選公告",
+    "url": "https://oaa.ncut.edu.tw/",
+    "note": "系統型：選課在校務行政網路系統-學生篇操作，時程依教務處每學期公告",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "校內事務",
+    "question": "怎麼請假？病假要什麼證明？",
+    "office": "學生事務處",
+    "dept": "生活輔導組",
+    "name": "學生請假系統與規定",
+    "url": "https://n010.ncut.edu.tw/",
+    "note": "系統型：線上請假，處室與流程需向生輔組確認",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "校內事務",
+    "question": "成績在哪查？被當怎麼辦？",
+    "office": "教務處",
+    "dept": "註冊組",
+    "name": "成績查詢（校務行政網路系統-學生篇）",
+    "url": "https://nmsd.ncut.edu.tw/wbcmss/",
+    "note": "系統型：學期成績公布後至學生篇查詢",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "學業資源",
+    "question": "校園Wi-Fi與學校信箱怎麼用？",
+    "office": "電子計算機中心",
+    "dept": "網路與系統服務組",
+    "name": "電算中心服務資訊",
+    "url": "https://cc.ncut.edu.tw/",
+    "note": "帳號密碼與Wi-Fi設定需確認；學生信箱格式 s+學號@student.ncut.edu.tw",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "校內事務",
+    "question": "學生證掉了怎麼補辦？",
+    "office": "教務處",
+    "dept": "註冊組",
+    "name": "學生證遺失補辦流程",
+    "url": "https://oaa.ncut.edu.tw/",
+    "note": "補辦地點、費用與天數需向註冊組確認",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "校園生活",
+    "question": "校內餐廳與超商在哪？",
+    "office": "總務處",
+    "dept": "事務組",
+    "name": "校園餐飲與便利商店資訊",
+    "url": "https://oga.ncut.edu.tw/",
+    "note": "位置與營業時間需實地確認後補上",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "學業資源",
+    "question": "哪裡可以列印影印？",
+    "office": "圖書館",
+    "dept": "讀者服務組",
+    "name": "圖書館影印掃描服務",
+    "url": "https://library.ncut.edu.tw/p/412-1013-1344.php?Lang=zh-tw",
+    "note": "圖書館1樓，影印卡90元含100元額度，A4黑白1元/張，掃描免費",
+    "checked": "2026-12-23",
+    "status": "已確認"
+  },
+  {
+    "category": "校園生活",
+    "question": "心情不好或身體不舒服找誰？",
+    "office": "學生事務處",
+    "dept": "諮商輔導組",
+    "name": "諮商輔導服務（青永館6樓）",
+    "url": "https://scc.ncut.edu.tw/CS_NCUT/Apps/SYS/News1.aspx?SEQNO=354",
+    "note": "個別諮商可預約，週一至五8:30-17:30，電話04-23921932",
+    "checked": "2026-12-23",
+    "status": "已確認"
+  },
+  {
+    "category": "校園生活",
+    "question": "怎麼加入社團？社團博覽會何時？",
+    "office": "學生事務處",
+    "dept": "課外活動指導組",
+    "name": "社團與系學會資訊",
+    "url": "https://n010.ncut.edu.tw/",
+    "note": "社團博覽會約每年9月中旬，日期依學務處公告",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "停車交通",
+    "question": "搭公車到學校有哪些路線？",
+    "office": "總務處",
+    "dept": "事務組",
+    "name": "公車路線資訊",
+    "url": "https://www.ncut.edu.tw/p/412-1000-221.php",
+    "note": "台中車站可搭51、249、41路，高鐵台中站74路直達，班次以客運公告為準",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "系所資訊",
+    "question": "企管系辦在哪？辦公時間？",
+    "office": "管理學院",
+    "dept": "企業管理系",
+    "name": "企管系辦公室（管理館2樓）",
+    "url": "https://n046.ncut.edu.tw/index.php",
+    "note": "週一至五08:30-17:00，分機7715、7716，baoffice@ncut.edu.tw",
+    "checked": "2026-12-23",
+    "status": "已確認"
+  },
+  {
+    "category": "系所資訊",
+    "question": "導師與班級幹部怎麼聯絡？",
+    "office": "管理學院",
+    "dept": "企業管理系",
+    "name": "導師與班級聯絡資訊",
+    "url": "https://n046.ncut.edu.tw/index.php",
+    "note": "每學年導師名單需向系辦確認後補上",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "系所資訊",
+    "question": "企管系專題與實習怎麼安排？",
+    "office": "管理學院",
+    "dept": "企業管理系",
+    "name": "專題與實習資訊",
+    "url": "https://n046.ncut.edu.tw/index.php",
+    "note": "專題時程與實習管道需向系辦確認",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  },
+  {
+    "category": "系所資訊",
+    "question": "企管相關證照有哪些？",
+    "office": "管理學院",
+    "dept": "企業管理系",
+    "name": "證照資訊與獎勵",
+    "url": "https://n046.ncut.edu.tw/index.php",
+    "note": "證照種類與獎勵辦法需向系辦確認",
+    "checked": "2026-12-23",
+    "status": "待確認"
+  }
 ]
