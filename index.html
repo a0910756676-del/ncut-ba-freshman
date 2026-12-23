@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>勤益企管系新生資訊站</title>
+<style>body{font-family:system-ui,"Noto Sans TC",sans-serif;margin:0;background:#f4f7f5;color:#17352b}header{background:#14532d;color:#fff;padding:28px 20px}main{max-width:1000px;margin:auto;padding:20px}input{width:100%;padding:12px;border-radius:10px;border:1px solid #bbb;font-size:16px}.cats{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}button{padding:8px 14px;border-radius:999px;border:1px solid #14532d;background:#fff;cursor:pointer}button.on{background:#14532d;color:#fff}.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 1px 4px #0002}.tag{font-size:12px;background:#dcfce7;padding:3px 8px;border-radius:999px}.bad{background:#fee2e2}.meta{color:#555;font-size:14px}a{color:#166534;font-weight:600}</style></head>
+<body><header><h1>勤益企管系新生資訊站</h1><p>新生資訊集中整理，連結皆為官方來源，每週自動檢查更新。</p></header>
+<main><input id="q" placeholder="搜尋：宿舍、選課、畢業門檻…"><div class="cats" id="cats"></div><div id="list"></div>
+<p class="meta">自動更新機制：GitHub Actions 每週檢查官方連結是否有效、內容是否變更，結果寫回 data.json；內容變更標示待人工確認。</p></main>
+<script>
+let data=[],cat="全部";
+fetch("data.json").then(r=>r.json()).then(d=>{data=d;renderCats();render()});
+function renderCats(){const cs=["全部",...new Set(data.map(x=>x.category))];cats.innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join("")}
+function render(){const q=document.getElementById("q").value.trim();list.innerHTML=data.filter(x=>(cat=="全部"||x.category==cat)&&(!q||JSON.stringify(x).includes(q))).map(x=>`<div class="card"><span class="tag ${x.status.includes('失效')?'bad':''}">${x.category}｜${x.status}</span><h3>${x.name}</h3><p>${x.question||""}</p><p class="meta">處室：${x.office}／${x.dept}｜最後確認：${x.checked}</p><p class="meta">${x.note||""}</p>${x.url?`<a href="${x.url}" target="_blank" rel="noopener">官方連結</a>`:""}</div>`).join("")||"<p>找不到符合的資訊</p>"}
+q.oninput=render;
+</script></body></html>
