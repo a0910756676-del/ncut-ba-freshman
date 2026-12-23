@@ -8,7 +8,7 @@
     "url": "https://n046.ncut.edu.tw/",
     "note": "公告型：適合定期擷取最新公告",
     "checked": "2026-12-23",
-    "status": "待確認",
+    "status": "已確認",
     "hash": "c60a56be0f737ec2"
   },
   {
@@ -20,7 +20,7 @@
     "url": "https://n046.ncut.edu.tw/var/file/46/1046/img/450714255.pdf",
     "note": "文件型：需確認是否為最新學年度（目前查到113）",
     "checked": "2026-12-23",
-    "status": "待確認",
+    "status": "已確認",
     "hash": "3a6410f7ed6a369b"
   },
   {
