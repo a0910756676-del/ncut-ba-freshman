@@ -1,0 +1,18 @@
+# 勤益企管系新生資訊站
+
+經濟第四組專題：解決勤益新生資訊落差，先以企管系為範圍。
+
+## 上線步驟（約 5 分鐘）
+1. 到 github.com 註冊/登入，右上角 + → New repository，名稱例如 `ncut-ba-freshman`，選 Public，建立。
+2. 在 repo 頁面點 uploading an existing file，把本資料夾所有檔案拖進去（index.html、data.json、scripts、.github），Commit。
+   - 注意：.github 資料夾若拖不進去，改用 Add file → Create new file，檔名輸入 `.github/workflows/weekly-check.yml`，貼上該檔內容。
+3. repo → Settings → Pages → Source 選 Deploy from a branch，Branch 選 main / (root)，Save。
+4. 等 1-2 分鐘，網址會是 `https://你的帳號.github.io/ncut-ba-freshman/`
+
+## 自動更新怎麼運作
+- `.github/workflows/weekly-check.yml`：GitHub Actions 每週一早上自動執行，也可在 Actions 頁手動 Run workflow。
+- `scripts/check_links.py`：逐一檢查 data.json 裡 35 筆官方連結，404 標「連結失效」，內容指紋改變標「內容已變更，待確認」，並更新最後確認日期，自動 commit 回 repo，網站隨之刷新。
+- 人工確認後，編輯 data.json 把 status 改回「已確認」即可。
+
+## 資料維護
+所有資訊都在 data.json，一筆一個區塊：分類、新生問題、處室、部門、名稱、連結、備註、確認日期、狀態。新增資訊就複製一個區塊改內容。
