@@ -1,17 +1,57 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>待確認資料勾選</title><style>body{font-family:sans-serif;max-width:800px;margin:20px auto;padding:0 16px}.card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0}.pending{color:#d2691e;background:#fff4e5;padding:10px;border-radius:8px}button{background:#1a7f37;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-size:16px}label{font-size:17px}</style></head>
-<body><h1>待確認資料</h1><p>勾選已向官方連結核對無誤的項目，按下方按鈕下載更新後的 data.json，再拖進 repo 覆蓋 Commit。</p><div id="list">載入中…</div>
-<button onclick="save()">下載更新後的 data.json</button>
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>待確認資料後台</title>
+<style>body{font-family:system-ui,sans-serif;max-width:760px;margin:20px auto;padding:0 16px;line-height:1.6}
+.card{border:1px solid #ddd;border-radius:12px;padding:14px;margin:12px 0}
+.pending{background:#fff4e5;border:1px solid #f0b35e;border-radius:8px;padding:8px}
+button{background:#1f4e5f;color:#fff;border:0;border-radius:8px;padding:10px 18px;font-size:16px;cursor:pointer}
+input[type=password]{width:100%;padding:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+small{color:#666}</style></head><body>
+<h2>待確認資料後台</h2>
+<div class="card">
+<b>GitHub Token（只需設定一次）</b>
+<p><small>到 GitHub → Settings → Developer settings → Personal access tokens → Fine-grained tokens，產生一個只授權 ncut-ba-freshman repo、Contents 讀寫權限的 token，貼在下面。Token 只存在你這台裝置的瀏覽器，不會上傳到任何地方。設定好之後，勾選確認就會直接更新網站，不用再下載上傳檔案。</small></p>
+<input type="password" id="token" placeholder="貼上 token">
+<p><button onclick="saveToken()">儲存 Token</button> <span id="tokmsg"></span></p>
+</div>
+<div id="list">載入中…</div>
+<p><button onclick="confirmSelected()">確認勾選項目並直接更新網站</button></p>
+<p id="msg"></p>
 <script>
+const OWNER="a0910756676-del",REPO="ncut-ba-freshman";
 let data=[];
-fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{data=d;render()});
-function render(){
- const items=data.map((x,i)=>({...x,i})).filter(x=>x.pending||(x.status||'').includes('變更')||(x.status||'').includes('失效'));
- document.getElementById('list').innerHTML=items.length?items.map(x=>`<div class="card"><label><input type="checkbox" id="c${x.i}"> <b>${x.name}</b>（${x.status||''}）</label><div class="pending">${x.pending||'連結失效，請確認新連結'}</div><p><a href="${x.url}" target="_blank">開啟官方連結核對</a></p><p>目前備註：${x.note||''}</p></div>`).join(''):'<p>目前沒有待確認資料 🎉</p>';
+const tok=()=>localStorage.getItem("gh_token")||"";
+document.getElementById("token").value=tok();
+function saveToken(){localStorage.setItem("gh_token",document.getElementById("token").value.trim());document.getElementById("tokmsg").textContent="已儲存";}
+async function load(){
+ const r=await fetch("data.json?t="+Date.now());data=await r.json();
+ const pend=data.map((x,i)=>({x,i})).filter(o=>o.x.pending||(o.x.status&&o.x.status.includes("變更"))||(o.x.status&&o.x.status.includes("失效")));
+ const el=document.getElementById("list");
+ if(!pend.length){el.innerHTML="<p>目前沒有待確認資料。</p>";return;}
+ el.innerHTML=pend.map(o=>`<div class="card"><label><input type="checkbox" class="chk" value="${o.i}"> <b>${o.x.name}</b>（${o.x.status||""}）</label>
+ ${o.x.pending?`<div class="pending">待確認新內容：${o.x.pending}</div>`:""}
+ <p>目前備註：${o.x.note||""}</p><p><a href="${o.x.url}" target="_blank">開啟官方連結確認</a></p></div>`).join("");
 }
-function save(){
+async function confirmSelected(){
+ const msg=document.getElementById("msg");
+ const sel=[...document.querySelectorAll(".chk:checked")].map(c=>+c.value);
+ if(!sel.length){msg.textContent="請先勾選項目。";return;}
+ if(!tok()){msg.textContent="請先設定上面的 GitHub Token。";return;}
  const today=new Date().toISOString().slice(0,10);
- data.forEach((x,i)=>{const c=document.getElementById('c'+i);if(c&&c.checked){delete x.pending;x.status='已確認';x.checked=today;}});
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='data.json';a.click();
+ sel.forEach(i=>{delete data[i].pending;data[i].status="已確認";data[i].checked=today;});
+ msg.textContent="更新中…";
+ try{
+  const api=`https://api.github.com/repos/${OWNER}/${REPO}/contents/data.json`;
+  const head=await fetch(api,{headers:{Authorization:"Bearer "+tok()}});
+  if(!head.ok)throw new Error("讀取失敗 "+head.status);
+  const cur=await head.json();
+  const content=btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2))));
+  const put=await fetch(api,{method:"PUT",headers:{Authorization:"Bearer "+tok(),"Content-Type":"application/json"},
+   body:JSON.stringify({message:"確認待確認資料（admin 後台）",content,sha:cur.sha})});
+  if(!put.ok)throw new Error("寫入失敗 "+put.status);
+  msg.textContent="完成！網站約 1–2 分鐘後更新。";
+  load();
+ }catch(e){msg.textContent="失敗："+e.message+"。請檢查 token 權限是否包含此 repo 的 Contents 讀寫。";}
 }
+load();
 </script></body></html>
