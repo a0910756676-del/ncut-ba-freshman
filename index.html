@@ -9,6 +9,6 @@
 let data=[],cat="全部";
 fetch("data.json").then(r=>r.json()).then(d=>{data=d;renderCats();render()});
 function renderCats(){const cs=["全部",...new Set(data.map(x=>x.category))];cats.innerHTML=cs.map(c=>`<button class="${c==cat?'on':''}" onclick="cat='${c}';renderCats();render()">${c}</button>`).join("")}
-function render(){const q=document.getElementById("q").value.trim();list.innerHTML=data.filter(x=>(cat=="全部"||x.category==cat)&&(!q||JSON.stringify(x).includes(q))).map(x=>`<div class="card"><span class="tag ${x.status.includes('失效')?'bad':''}">${x.category}｜${x.status}</span><h3>${x.name}</h3><p>${x.question||""}</p><p class="meta">處室：${x.office}／${x.dept}｜最後確認：${x.checked}</p><p class="meta">${x.note||""}</p>${x.url?`<a href="${x.url}" target="_blank" rel="noopener">官方連結</a>`:""}</div>`).join("")||"<p>找不到符合的資訊</p>"}
+function render(){const q=document.getElementById("q").value.trim();list.innerHTML=data.filter(x=>(cat=="全部"||x.category==cat)&&(!q||JSON.stringify(x).includes(q))).map(x=>`<div class="card"><span class="tag ${x.status.includes('失效')?'bad':''}">${x.category}｜${x.status}</span><h3>${x.name}</h3><p>${x.question||""}</p><p class="meta">處室：${x.office}／${x.dept}｜最後確認：${x.checked}</p><p class="meta">${x.note||""}</p>${x.pending?`<p class="meta" style="color:#b45309">待確認新內容：${x.pending}</p>`:""}${x.url?`<a href="${x.url}" target="_blank" rel="noopener">官方連結</a>`:""}</div>`).join("")||"<p>找不到符合的資訊</p>"}
 q.oninput=render;
 </script></body></html>

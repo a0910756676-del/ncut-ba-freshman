@@ -1,0 +1,17 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>待確認資料勾選</title><style>body{font-family:sans-serif;max-width:800px;margin:20px auto;padding:0 16px}.card{border:1px solid #ddd;border-radius:12px;padding:16px;margin:12px 0}.pending{color:#d2691e;background:#fff4e5;padding:10px;border-radius:8px}button{background:#1a7f37;color:#fff;border:0;padding:12px 20px;border-radius:8px;font-size:16px}label{font-size:17px}</style></head>
+<body><h1>待確認資料</h1><p>勾選已向官方連結核對無誤的項目，按下方按鈕下載更新後的 data.json，再拖進 repo 覆蓋 Commit。</p><div id="list">載入中…</div>
+<button onclick="save()">下載更新後的 data.json</button>
+<script>
+let data=[];
+fetch('data.json?t='+Date.now()).then(r=>r.json()).then(d=>{data=d;render()});
+function render(){
+ const items=data.map((x,i)=>({...x,i})).filter(x=>x.pending||(x.status||'').includes('變更')||(x.status||'').includes('失效'));
+ document.getElementById('list').innerHTML=items.length?items.map(x=>`<div class="card"><label><input type="checkbox" id="c${x.i}"> <b>${x.name}</b>（${x.status||''}）</label><div class="pending">${x.pending||'連結失效，請確認新連結'}</div><p><a href="${x.url}" target="_blank">開啟官方連結核對</a></p><p>目前備註：${x.note||''}</p></div>`).join(''):'<p>目前沒有待確認資料 🎉</p>';
+}
+function save(){
+ const today=new Date().toISOString().slice(0,10);
+ data.forEach((x,i)=>{const c=document.getElementById('c'+i);if(c&&c.checked){delete x.pending;x.status='已確認';x.checked=today;}});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='data.json';a.click();
+}
+</script></body></html>
