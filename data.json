@@ -56,8 +56,9 @@
     "url": "https://nmsd.ncut.edu.tw/wbcmss/",
     "note": "系統型：需登入，網站只放連結不擷取個人資料",
     "checked": "2026-12-28",
-    "status": "已確認",
-    "hash": "0e006f54015331c0"
+    "status": "內容已變更，待確認",
+    "hash": "0e006f54015331c0",
+    "pending": "首頁 - 國立勤益科技大學 學生系統(v1.19.3-261125)｜110 年 05 月 05 日｜開課查詢 Course Inquiry｜歷年開課查詢 Course History Inquiry｜學程課程查詢 Program Inquiry"
   },
   {
     "category": "畢業門檻",
@@ -425,8 +426,9 @@
     "url": "https://nmsd.ncut.edu.tw/wbcmss/",
     "note": "登入校務行政網路系統-學生篇辦理預選與加退選；新生第一學期必修由系所團體選課，選修於加退選期間網路加退選，時程依教務處公告",
     "checked": "2026-12-28",
-    "status": "已確認",
-    "hash": "0e006f54015331c0"
+    "status": "內容已變更，待確認",
+    "hash": "0e006f54015331c0",
+    "pending": "首頁 - 國立勤益科技大學 學生系統(v1.19.3-261125)｜110 年 05 月 05 日｜開課查詢 Course Inquiry｜歷年開課查詢 Course History Inquiry｜學程課程查詢 Program Inquiry"
   },
   {
     "category": "校內事務",
@@ -437,8 +439,9 @@
     "url": "https://nmsd.ncut.edu.tw/wbcmss/",
     "note": "登入校務行政網路系統-學生篇後，於學務相關功能辦理線上請假；病假證明與期限規定待向生活輔導組確認",
     "checked": "2026-12-28",
-    "status": "已確認",
-    "hash": "0e006f54015331c0"
+    "status": "內容已變更，待確認",
+    "hash": "0e006f54015331c0",
+    "pending": "首頁 - 國立勤益科技大學 學生系統(v1.19.3-261125)｜110 年 05 月 05 日｜開課查詢 Course Inquiry｜歷年開課查詢 Course History Inquiry｜學程課程查詢 Program Inquiry"
   },
   {
     "category": "校內事務",
